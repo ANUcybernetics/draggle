@@ -20,6 +20,8 @@ jobs:
       CI: "1"
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       # node + pnpm from mise.toml / mise.lock
       - uses: jdx/mise-action@v5.3.0
