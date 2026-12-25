@@ -7,6 +7,10 @@ minimumReleaseAgeExclude:
 # @napi-rs/wasm-runtime@1.2.4 (via @astrojs/check) otherwise resolves its
 # @emnapi/runtime peer to a 2.0 beta that crashes on load.
 overrides:
+  # svgo (via astro) pins css-what ^7 and, through css-select, domutils ^3.
+  # Their advisories are fixed in these majors. Drop once svgo allows them.
+  css-what: ^8.1.0
+  domutils: ^4.1.0
   "@emnapi/runtime": ^1.11.3
   # eslint (via eslint-plugin-unused-imports) caps minimatch below 11
   # (GHSA-g3hv-75wg-m249, fixed in 11.0.1). Drop once it allows >=11.0.1.
