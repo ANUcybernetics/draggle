@@ -16,14 +16,16 @@ import { sitePath } from "../lib/paths";
     move is legal.
   </p>
   <ul class="games" role="list">
-    {GAMES.map((g) => <li>
-      <a class="slab" href={sitePath(g.id)} data-game={g.id}>
-        <h2>{g.title}</h2>
-        <p>{g.blurb}</p>
-        <HomeStatus id={g.id} client:only="react">
-          <span slot="fallback" class="status"> Today's puzzle </span>
-        </HomeStatus>
-      </a>
-    </li>)}
+    {GAMES.map((g) => (
+      <li>
+        <a class="slab" href={sitePath(g.id)} data-game={g.id}>
+          <h2>{g.title}</h2>
+          <p>{g.blurb}</p>
+          <HomeStatus id={g.id} client:only="react">
+            <span slot="fallback" class="status"> Today's puzzle </span>
+          </HomeStatus>
+        </a>
+      </li>
+    ))}
   </ul>
 </Base>

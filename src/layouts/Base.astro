@@ -26,16 +26,19 @@ const home = sitePath();
     <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin />
   </head>
   <body data-game={game}>
-    {game && <header class="site-header">
-      <a href={home} class="site-home"> draggle </a>
-    </header>}
+    {game && (
+      <header class="site-header">
+        <a href={home} class="site-home"> draggle </a>
+      </header>
+    )}
     <main>
       <slot />
     </main>
     <footer class="site-footer">
       <p>
-        A new puzzle in each game every day. Made by <a href="https://benswift.me">Ben Swift</a>
-        with <a href="https://declarative-dragging.github.io/">Dragology</a>. Ladder picks its words
+        A new puzzle in each game every day. Made by
+        <a href="https://benswift.me">Ben Swift</a> with
+        <a href="https://declarative-dragging.github.io/">Dragology</a>. Ladder picks its words
         using <a href="https://github.com/rspeer/wordfreq">wordfreq</a> data (CC BY-SA 4.0).
         <a href="https://github.com/ANUcybernetics/draggle">Source</a> under the MIT licence.
       </p>
