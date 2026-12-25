@@ -90,7 +90,7 @@ function flip(state: State, tiling: string, { bx, by }: Block): State {
   const tiles = [...state.tiles];
   for (const [cx, cy, x, y] of moves) {
     const i = at(cx, cy);
-    tiles[i] = { ...tiles[i]!, x, y, angle: tiles[i]!.angle + 90 };
+    tiles[i] = { ...tiles[i], x, y, angle: tiles[i].angle + 90 };
   }
   return { tiles, flips: state.flips + 1 };
 }
@@ -200,7 +200,7 @@ function makeDraggable(puzzle: Puzzle, peek: boolean, solved: boolean): Draggabl
                         return d.between([state, next]).with(anyDirection(axis));
                       });
                       return respectMotion(
-                        specs.length === 1 ? specs[0]! : d.closest(specs, { lockPast: 8 }),
+                        specs.length === 1 ? specs[0] : d.closest(specs, { lockPast: 8 }),
                       );
                     }
               }
@@ -266,7 +266,7 @@ function usePuzzle(day: number): Puzzle | null {
     return cached?.v === CACHE_VERSION && isPuzzle(cached.puzzle) ? cached.puzzle : null;
   });
   useEffect(() => {
-    if (puzzle) return;
+    if (puzzle) return undefined;
     const done = (made: Puzzle) => {
       writeStored(key, { v: CACHE_VERSION, puzzle: made });
       setPuzzle(made);
@@ -304,7 +304,7 @@ function Play({ info, day, puzzle }: GameProps & { puzzle: Puzzle }) {
   const [peek, setPeek] = useState(false);
   const [confirming, setConfirming] = useState(false);
   useEffect(() => {
-    if (!confirming) return;
+    if (!confirming) return undefined;
     const timer = setTimeout(setConfirming, 4000, false);
     return () => clearTimeout(timer);
   }, [confirming]);

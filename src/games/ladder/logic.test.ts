@@ -47,7 +47,7 @@ describe("move generation", () => {
           expect(isWord(word)).toBe(true);
           expect(word[slot]).toBe(letter);
           expect(word).not.toBe(current);
-          expect([...word].filter((ch, i) => ch !== current[i])).toHaveLength(1);
+          expect(word.split("").filter((ch, i) => ch !== current[i])).toHaveLength(1);
         }
       }
     }
@@ -56,9 +56,9 @@ describe("move generation", () => {
   it("skips words already on the ladder", () => {
     const [first] = neighbours("cart");
     expect(first).toBeDefined();
-    const w = first as string;
-    const slot = [...w].findIndex((ch, i) => ch !== "cart"[i]);
-    const letter = w[slot] as string;
+    const w = first;
+    const slot = w.split("").findIndex((ch, i) => ch !== "cart"[i]);
+    const letter = w[slot];
     expect(movesFor("cart", letter, ["cart"]).map((m) => m.word)).toContain(w);
     expect(movesFor("cart", letter, ["cart", w]).map((m) => m.word)).not.toContain(w);
   });
@@ -97,7 +97,7 @@ describe("daily puzzle", () => {
         steps.add(p.steps);
         targets.add(p.target);
       }
-      expect([...steps].toSorted()).toEqual([3, 4, 5]);
+      expect([...steps].toSorted((a, b) => a - b)).toEqual([3, 4, 5]);
       // a pool of ~1100 words, so some repeats over two years are expected, but not many
       expect(targets.size).toBeGreaterThan(450);
     },

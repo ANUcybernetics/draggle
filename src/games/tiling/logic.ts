@@ -42,7 +42,7 @@ function normalise(points: Pt[]): Pt[] {
 function placed(rows: string[], transform: number): Mask {
   let pts: Pt[] = [];
   rows.forEach((row, y) =>
-    [...row].forEach((ch, x) => {
+    row.split("").forEach((ch, x) => {
       if (ch === "#") pts.push([x, y]);
     }),
   );
@@ -161,7 +161,7 @@ export function matchCount(t: string, plan: string): number {
 }
 
 export function dominoCount(t: string): number {
-  return [...t].filter((c) => c === "L" || c === "T").length;
+  return t.split("").filter((c) => c === "L" || c === "T").length;
 }
 
 /**
@@ -279,8 +279,9 @@ export function shareGrid(flips: number, par: number): string[] {
 
 /** Whether `value` is a well-formed puzzle (as read back from storage). */
 export function isPuzzle(value: unknown): value is Puzzle {
-  const p = value as Partial<Puzzle> | null;
-  if (!p || typeof p !== "object" || p.w !== GRID) return false;
+  if (typeof value !== "object" || value === null) return false;
+  const p: Partial<Puzzle> = value;
+  if (p.w !== GRID) return false;
   const { mask, start, plan, par } = p;
   if (!Array.isArray(mask) || mask.length !== GRID * GRID) return false;
   if (typeof start !== "string" || typeof plan !== "string" || start === plan) return false;
@@ -288,9 +289,9 @@ export function isPuzzle(value: unknown): value is Puzzle {
   if (typeof p.regionName !== "string" || !p.greedy) return false;
   return [start, plan].every((t) => {
     if (t.length !== GRID * GRID) return false;
-    return [...t].every((c, i) => {
-      if (c === ".") return mask[i] === false;
-      if (mask[i] !== true) return false;
+    return t.split("").every((c, i) => {
+      if (c === ".") return !mask[i];
+      if (!mask[i]) return false;
       if (c === "L") return t[i + 1] === "R" && (i % GRID) + 1 < GRID;
       if (c === "R") return t[i - 1] === "L";
       if (c === "T") return t[i + GRID] === "B";

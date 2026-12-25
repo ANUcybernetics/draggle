@@ -5,10 +5,11 @@ import { useEffect, useState } from "react";
 
 const PREFIX = "draggle:";
 
+// oxlint-disable-next-line typescript/no-unnecessary-type-parameters -- the caller names what it stored under the key
 export function readStored<T>(key: string): T | undefined {
   try {
     const raw = globalThis.localStorage?.getItem(PREFIX + key);
-    return raw == null ? undefined : (JSON.parse(raw) as T);
+    return raw == null ? undefined : JSON.parse(raw);
   } catch {
     return undefined;
   }

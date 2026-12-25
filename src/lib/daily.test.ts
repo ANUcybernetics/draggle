@@ -23,6 +23,6 @@ describe("rngFor", () => {
 
   it("shuffles to a permutation", () => {
     const out = shuffle(rngFor("x", 1), [1, 2, 3, 4, 5]);
-    expect(out.toSorted()).toEqual([1, 2, 3, 4, 5]);
+    expect(out.toSorted((a, b) => a - b)).toEqual([1, 2, 3, 4, 5]);
   });
 });

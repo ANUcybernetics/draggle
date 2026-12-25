@@ -135,19 +135,19 @@ function layoutSide(items: readonly Item[], side: Side): Placed[] {
     lines = [[]];
     let used = 0;
     for (let i = 0; i < items.length; i++) {
-      const item = items[i] as Item;
+      const item = items[i];
       const { chip, body } = faces(items, i);
       const chipW = chip ? pieceW(chip, s) : 0;
       const bodyW = pieceW(body, s);
       const w = chip ? chipW + CHIP_GAP * s + bodyW : bodyW;
-      const line = lines.at(-1) as Placed[];
+      const line = lines.at(-1)!;
       if (line.length > 0 && used + GAP * s + w > avail) {
         lines.push([]);
         used = 0;
       }
       used += (used > 0 ? GAP * s : 0) + w;
       const placed = { item, side, index: i, x: 0, y: 0, s, chip, chipW, body, bodyW, w };
-      (lines.at(-1) as Placed[]).push(placed);
+      lines.at(-1)!.push(placed);
     }
     if (lines.length <= 2) break;
   }

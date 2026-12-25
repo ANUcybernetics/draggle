@@ -69,8 +69,8 @@ export function distancesFrom(from: string): Map<string, number> {
   const dist = new Map([[from, 0]]);
   const queue = [from];
   for (let head = 0; head < queue.length; head++) {
-    const word = queue[head] as string;
-    const d = dist.get(word) as number;
+    const word = queue[head];
+    const d = dist.get(word)!;
     for (const next of neighbours(word)) {
       if (!dist.has(next)) {
         dist.set(next, d + 1);
@@ -82,12 +82,12 @@ export function distancesFrom(from: string): Map<string, number> {
 }
 
 function differences(a: string, b: string): number {
-  return [...a].filter((ch, i) => ch !== b[i]).length;
+  return a.split("").filter((ch, i) => ch !== b[i]).length;
 }
 
 function pickSteps(rng: Rng): number {
   const r = rng();
-  return (STEP_WEIGHTS.find(([, upTo]) => r < upTo) ?? STEP_WEIGHTS[0])?.[0] as number;
+  return (STEP_WEIGHTS.find(([, upTo]) => r < upTo) ?? STEP_WEIGHTS[0])?.[0];
 }
 
 /**
@@ -117,13 +117,13 @@ export function score(guess: string, target: string): Mark[] {
   const marks: Mark[] = Array.from(guess, () => "miss");
   const spare = new Map<string, number>();
   for (let i = 0; i < target.length; i++) {
-    const t = target[i] as string;
+    const t = target[i];
     if (guess[i] === t) marks[i] = "hit";
     else spare.set(t, (spare.get(t) ?? 0) + 1);
   }
   for (let i = 0; i < guess.length; i++) {
     if (marks[i] === "hit") continue;
-    const ch = guess[i] as string;
+    const ch = guess[i];
     const left = spare.get(ch) ?? 0;
     if (left > 0) {
       marks[i] = "present";
@@ -176,7 +176,7 @@ export function letterKnowledge(words: readonly string[], target: string): Map<s
   const known = new Map<string, Mark>();
   for (const word of words) {
     score(word, target).forEach((mark, i) => {
-      const ch = word[i] as string;
+      const ch = word[i];
       const old = known.get(ch);
       if (!old || rank[mark] > rank[old]) known.set(ch, mark);
     });

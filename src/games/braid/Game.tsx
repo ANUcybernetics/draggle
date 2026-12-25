@@ -66,8 +66,8 @@ const pairKey = (a: number, b: number) => `${Math.min(a, b)}-${Math.max(a, b)}`;
 function layoutCrossings(n: number, rows: Row[]) {
   const at = Array.from({ length: n }, (_, k) => k);
   return rows.map((r) => {
-    const a = at[r.i] as number;
-    const b = at[r.i + 1] as number;
+    const a = at[r.i];
+    const b = at[r.i + 1];
     if (r.gap === undefined) [at[r.i], at[r.i + 1]] = [b, a];
     return { a, b, over: r.sign === 1 ? a : b };
   });
@@ -120,8 +120,8 @@ function makeBraid(n: number): Draggable<Board> {
         const involved = p === r.i || p === r.i + 1;
         if (!involved && twistAt === undefined) return;
         const p1 = involved && r.gap === undefined ? (p === r.i ? r.i + 1 : r.i) : p;
-        const y = tops[j] as number;
-        const h = heights[j] as number;
+        const y = tops[j];
+        const h = heights[j];
         const m = y + h / 2;
         out.push({
           d: `${from} L ${xAt(p)} ${y} C ${xAt(p)} ${m} ${xAt(p1)} ${m} ${xAt(p1)} ${y + h}`,
@@ -135,9 +135,7 @@ function makeBraid(n: number): Draggable<Board> {
 
     // ### Moves, all from the cleaned state
     const gappedAt = (k: number): Board => ({
-      rows: word.map((l, m) =>
-        m === k || m === k + 1 ? { ...(word[k] as Letter), gap: "blank" } : l,
-      ),
+      rows: word.map((l, m) => (m === k || m === k + 1 ? { ...word[k], gap: "blank" } : l)),
     });
     const closeBlanks = (s: Board): Board => ({
       rows: s.rows.map((r) => (r.gap === "blank" ? { ...r, gap: "closed" } : r)),
@@ -186,7 +184,7 @@ function makeBraid(n: number): Draggable<Board> {
       return [
         <g
           id={id}
-          transform={translate(cx, blank ? blankY : (tops[j] as number) + ROW_H / 2)}
+          transform={translate(cx, blank ? blankY : tops[j] + ROW_H / 2)}
           dragologyZIndex={10}
           dragologyOnDrag={spec ? () => respectMotion(spec) : undefined}
           className="braid-handle"

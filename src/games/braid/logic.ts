@@ -17,7 +17,7 @@ export type Word = readonly Letter[];
 /** The strand (numbered by starting position, from 0) in each position after `word`. */
 export function permutation(n: number, word: Word): number[] {
   const at = Array.from({ length: n }, (_, k) => k);
-  for (const { i } of word) [at[i], at[i + 1]] = [at[i + 1] as number, at[i] as number];
+  for (const { i } of word) [at[i], at[i + 1]] = [at[i + 1], at[i]];
   return at;
 }
 
@@ -29,8 +29,8 @@ export type Crossing = { a: number; b: number; over: number };
 export function crossings(n: number, word: Word): Crossing[] {
   const at = Array.from({ length: n }, (_, k) => k);
   return word.map(({ i, sign }) => {
-    const a = at[i] as number;
-    const b = at[i + 1] as number;
+    const a = at[i];
+    const b = at[i + 1];
     [at[i], at[i + 1]] = [b, a];
     return { a, b, over: sign === 1 ? a : b };
   });
@@ -47,7 +47,7 @@ export function commutesAt(word: Word, j: number): boolean {
 
 export function commuteAt(word: Word, j: number): Letter[] {
   const w = [...word];
-  [w[j], w[j + 1]] = [w[j + 1] as Letter, w[j] as Letter];
+  [w[j], w[j + 1]] = [w[j + 1], w[j]];
   return w;
 }
 
@@ -82,15 +82,15 @@ export function triangleAt(n: number, word: Word, start: number): Letter[] {
       .slice(start, start + 3)
       .map((x) => [pairKey(x.a, x.b), x.over]),
   );
-  const [p, q] = word.slice(start, start + 2) as [Letter, Letter];
+  const [p, q] = word.slice(start, start + 2);
   const w = [...word];
   w[start] = { i: q.i, sign: 1 };
   w[start + 1] = { i: p.i, sign: 1 };
   w[start + 2] = { i: q.i, sign: 1 };
   const xs = crossings(n, w);
   for (let k = start; k < start + 3; k++) {
-    const { a, b } = xs[k] as Crossing;
-    w[k] = { i: (w[k] as Letter).i, sign: overOf.get(pairKey(a, b)) === a ? 1 : -1 };
+    const { a, b } = xs[k];
+    w[k] = { i: w[k].i, sign: overOf.get(pairKey(a, b)) === a ? 1 : -1 };
   }
   return w;
 }
@@ -201,7 +201,7 @@ function scramble(rng: Rng, n: number, word: Letter[]): Letter[] {
   const moves = movesFrom(n, word).filter((m) => m.kind !== "cancel");
   const twists = moves.filter((m) => m.kind === "twist");
   const pool = twists.length > 0 && rng() < 0.6 ? twists : moves;
-  return pool.length === 0 ? word : (pool[randInt(rng, 0, pool.length)] as Move).word;
+  return pool.length === 0 ? word : pool[randInt(rng, 0, pool.length)].word;
 }
 
 /** Insert a cancelling pair σ_i^s σ_i^-s somewhere. */

@@ -54,7 +54,7 @@ function artin(n: number, word: Word): string {
   for (const l of word) {
     const prev = images;
     images = letterImages(n, l).map((img) =>
-      reduce(img.flatMap((x) => (x > 0 ? prev[x - 1]! : inverse(prev[-x - 1]!)))),
+      reduce(img.flatMap((x) => (x > 0 ? prev[x - 1] : inverse(prev[-x - 1])))),
     );
   }
   return JSON.stringify(images);
@@ -90,7 +90,7 @@ describe("relations", () => {
   });
 
   it("keep the braid, its permutation and its exponent sum", () => {
-    let checked = { slide: 0, twist: 0, cancel: 0 };
+    const checked = { slide: 0, twist: 0, cancel: 0 };
     for (let seed = 1; seed <= 300; seed++) {
       const n = 3 + (seed % 3);
       const word = randomWord(seed, n, 7);
@@ -99,7 +99,7 @@ describe("relations", () => {
         expect(permutation(n, m.word)).toEqual(permutation(n, word));
         expect(exponentSum(m.word)).toBe(exponentSum(word));
         expect(artin(n, m.word)).toBe(braid);
-        checked = { ...checked, [m.kind]: checked[m.kind] + 1 };
+        checked[m.kind] += 1;
       }
     }
     expect(checked.slide).toBeGreaterThan(50);

@@ -109,7 +109,7 @@ function ghost(id: string, x: number, y: number, letter: string) {
 function ladder(puzzle: Puzzle): Draggable<State> {
   return ({ state, d, draggedId }) => {
     const words = [puzzle.start, ...state.moves];
-    const current = words.at(-1) as string;
+    const current = words.at(-1)!;
     const status = statusOf(state.moves, puzzle.target);
     const settled = !state.placed;
     const knowledge = letterKnowledge(words, puzzle.target);
@@ -160,7 +160,7 @@ function ladder(puzzle: Puzzle): Draggable<State> {
           const size = placed ? TILE : KEY_SIZE;
           const pad = placed ? 0 : (KEY_PITCH - KEY_SIZE) / 2;
           const mark = placed
-            ? score(words.at(-1) as string, puzzle.target)[placed.slot]
+            ? score(words.at(-1)!, puzzle.target)[placed.slot]
             : knowledge.get(letter);
           const [x, y] = placed ? [slotX(placed.slot), rowY(words.length - 1)] : [kx, ky];
           return (
@@ -247,12 +247,12 @@ function summary(puzzle: Puzzle, moves: string[]): string {
   const result = statusOf(moves, puzzle.target);
   if (result !== "playing") return endMessage(puzzle, moves, result);
   const words = [puzzle.start, ...moves];
-  const current = words.at(-1) as string;
+  const current = words.at(-1)!;
   const status = statusOf(moves, puzzle.target);
   const parts = [`Current word ${current.toUpperCase().split("").join(" ")}.`];
   if (moves.length > 0) {
-    const before = words[words.length - 2] as string;
-    const slot = [...current].findIndex((ch, i) => ch !== before[i]);
+    const before = words[words.length - 2];
+    const slot = current.split("").findIndex((ch, i) => ch !== before[i]);
     const marks = score(current, puzzle.target);
     const hits = marks.filter((m) => m === "hit").length;
     const present = marks.filter((m) => m === "present").length;

@@ -80,7 +80,7 @@ describe("flip distance", () => {
   it("is symmetric", () => {
     const d = distancesFrom(rect(4, 4), 4);
     const [a, b] = [...d.keys()].filter((_, i) => i % 11 === 0);
-    expect(flipDistance(a!, b!, 4)).toBe(flipDistance(b!, a!, 4));
+    expect(flipDistance(a, b, 4)).toBe(flipDistance(b, a, 4));
   });
 });
 
