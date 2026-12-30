@@ -5,6 +5,14 @@ solve by dragging, such as changing one letter at a time to find a hidden word,
 or flipping dominoes until a floor matches the plan. Everyone gets the same
 ones.
 
+## Setup
+
+```sh
+mise install
+mise exec -- pnpm install
+mise exec -- pnpm dev          # http://localhost:4321
+```
+
 ## Development
 
 Draggle is a static [Astro](https://astro.build) site, and each game is a React
@@ -12,9 +20,6 @@ component built on
 [Dragology](https://github.com/declarative-dragging/dragology).
 
 ```sh
-mise install
-mise exec -- pnpm install
-mise exec -- pnpm dev          # http://localhost:4321
 CI=1 mise exec -- pnpm check   # types, lint, formatting, tests and build
 ```
 
