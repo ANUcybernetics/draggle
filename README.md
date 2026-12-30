@@ -1,13 +1,9 @@
 # Draggle
 
-[Draggle](https://anucybernetics.github.io/draggle/) has four puzzles a day that
-you solve by dragging. Everyone gets the same ones.
-
-- **Ladder**: change one letter at a time to find the hidden word in six steps
-- **Braid**: slide, twist and cancel crossings until the braid has as few as
-  possible
-- **Algebra**: drag terms around the equation until x stands alone
-- **Tiling**: flip dominoes until the floor matches the plan
+[Draggle](https://anucybernetics.github.io/draggle/) has daily puzzles that you
+solve by dragging, such as changing one letter at a time to find a hidden word,
+or flipping dominoes until a floor matches the plan. Everyone gets the same
+ones.
 
 ## Development
 
